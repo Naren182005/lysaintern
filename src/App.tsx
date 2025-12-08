@@ -14,6 +14,7 @@ import ErrorBoundary from "@/components/layout/ErrorBoundary";
 import { UserProvider } from "@/contexts/UserContext";
 import { OnlineModeProvider } from "@/contexts/OnlineModeContext";
 import { initializeAccessibility } from "@/utils/accessibility";
+import { GlobalAnimationProvider } from "@/components/animations/GlobalAnimationProvider";
 // Remove App.css import to avoid style conflicts
 // import './App.css';
 
@@ -26,47 +27,49 @@ const App = () => {
   }, []);
 
   return (
-    <ErrorBoundary>
-      <QueryClientProvider client={queryClient}>
-        <BrowserRouter future={{
-          v7_startTransition: true,
-          v7_relativeSplatPath: true
-        }}>
-          <UserProvider>
-            <OnlineModeProvider>
-              <TooltipProvider>
-              <Routes>
-                <Route path="/" element={
-                  <ErrorBoundary>
-                    <Index />
-                  </ErrorBoundary>
-                } />
-                <Route path="/login" element={
-                  <ErrorBoundary>
-                    <Login />
-                  </ErrorBoundary>
-                } />
-                <Route path="/history" element={
-                  <ErrorBoundary>
-                    <History />
-                  </ErrorBoundary>
-                } />
-                <Route path="/mcq-test" element={
-                  <ErrorBoundary>
-                    <MCQTest />
-                  </ErrorBoundary>
-                } />
-                {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-                <Route path="*" element={<NotFound />} />
-              </Routes>
-              <Toaster />
-              <Sonner />
-            </TooltipProvider>
-            </OnlineModeProvider>
-          </UserProvider>
-        </BrowserRouter>
-      </QueryClientProvider>
-    </ErrorBoundary>
+    <GlobalAnimationProvider>
+      <ErrorBoundary>
+        <QueryClientProvider client={queryClient}>
+          <BrowserRouter future={{
+            v7_startTransition: true,
+            v7_relativeSplatPath: true
+          }}>
+            <UserProvider>
+              <OnlineModeProvider>
+                <TooltipProvider>
+                <Routes>
+                  <Route path="/" element={
+                    <ErrorBoundary>
+                      <Index />
+                    </ErrorBoundary>
+                  } />
+                  <Route path="/login" element={
+                    <ErrorBoundary>
+                      <Login />
+                    </ErrorBoundary>
+                  } />
+                  <Route path="/history" element={
+                    <ErrorBoundary>
+                      <History />
+                    </ErrorBoundary>
+                  } />
+                  <Route path="/mcq-test" element={
+                    <ErrorBoundary>
+                      <MCQTest />
+                    </ErrorBoundary>
+                  } />
+                  {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+                  <Route path="*" element={<NotFound />} />
+                </Routes>
+                <Toaster />
+                <Sonner />
+              </TooltipProvider>
+              </OnlineModeProvider>
+            </UserProvider>
+          </BrowserRouter>
+        </QueryClientProvider>
+      </ErrorBoundary>
+    </GlobalAnimationProvider>
   );
 };
 
