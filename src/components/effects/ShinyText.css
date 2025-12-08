@@ -1,0 +1,68 @@
+.shiny-text {
+  background: linear-gradient(110deg, #000 45%, #fff 50%, #000 55%);
+  background-size: 200% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shine var(--animation-duration, 3s) infinite;
+  font-weight: bold;
+  display: inline-block;
+}
+
+.shiny-text.disabled {
+  animation: none;
+  background: #000;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@keyframes shine {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Dark mode support */
+.dark .shiny-text {
+  background: linear-gradient(110deg, #fff 45%, #000 50%, #fff 55%);
+  background-size: 200% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Colored variants */
+.shiny-text.blue {
+  background: linear-gradient(110deg, #3b82f6 45%, #ffffff 50%, #3b82f6 55%);
+  background-size: 200% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.shiny-text.purple {
+  background: linear-gradient(110deg, #8b5cf6 45%, #ffffff 50%, #8b5cf6 55%);
+  background-size: 200% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.shiny-text.gradient {
+  background: linear-gradient(
+    110deg,
+    #3b82f6 20%,
+    #8b5cf6 40%,
+    #ffffff 50%,
+    #06b6d4 60%,
+    #10b981 80%
+  );
+  background-size: 200% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
