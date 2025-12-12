@@ -14,6 +14,7 @@
   },
   "dependencies": {
     "@google/generative-ai": "^0.2.1",
+    "@gsap/react": "^2.1.2",
     "@hookform/resolvers": "^3.9.0",
     "@radix-ui/react-accordion": "^1.2.0",
     "@radix-ui/react-alert-dialog": "^1.1.1",
@@ -62,6 +63,7 @@
     "node-fetch": "^2.7.0",
     "openai": "^4.97.0",
     "papaparse": "^5.5.3",
+    "pdfjs-dist": "^5.4.449",
     "react": "^18.3.1",
     "react-day-picker": "^8.10.1",
     "react-dom": "^18.3.1",

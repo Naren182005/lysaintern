@@ -35,12 +35,10 @@ const ScrollReveal: React.FC<ScrollRevealProps> = ({
 
     const element = elementRef.current;
 
-    // Set initial state
+    // Set initial state (blurred and slightly transparent, but no rotation or offset)
     gsap.set(element, {
       opacity: baseOpacity,
-      rotation: baseRotation,
       filter: enableBlur ? `blur(${blurStrength}px)` : "none",
-      y: 50,
     });
 
     // Create scroll trigger animation
@@ -52,46 +50,12 @@ const ScrollReveal: React.FC<ScrollRevealProps> = ({
         setIsVisible(true);
         gsap.to(element, {
           opacity: 1,
-          rotation: 0,
           filter: "blur(0px)",
-          y: 0,
           duration: duration,
           ease: "power2.out",
         });
       },
-      onLeave: () => {
-        setIsVisible(false);
-        gsap.to(element, {
-          opacity: baseOpacity,
-          rotation: -baseRotation,
-          filter: enableBlur ? `blur(${blurStrength}px)` : "none",
-          y: -50,
-          duration: duration * 0.5,
-          ease: "power2.in",
-        });
-      },
-      onEnterBack: () => {
-        setIsVisible(true);
-        gsap.to(element, {
-          opacity: 1,
-          rotation: 0,
-          filter: "blur(0px)",
-          y: 0,
-          duration: duration,
-          ease: "power2.out",
-        });
-      },
-      onLeaveBack: () => {
-        setIsVisible(false);
-        gsap.to(element, {
-          opacity: baseOpacity,
-          rotation: baseRotation,
-          filter: enableBlur ? `blur(${blurStrength}px)` : "none",
-          y: 50,
-          duration: duration * 0.5,
-          ease: "power2.in",
-        });
-      },
+      // Do not animate on leave/enterBack to avoid shake/jitter when scrolling
     });
 
     return () => {
@@ -113,7 +77,6 @@ const ScrollReveal: React.FC<ScrollRevealProps> = ({
       className={`scroll-reveal ${className}`}
       style={{
         opacity: baseOpacity,
-        transform: `rotate(${baseRotation}deg) translateY(50px)`,
         filter: enableBlur ? `blur(${blurStrength}px)` : "none",
       }}
     >

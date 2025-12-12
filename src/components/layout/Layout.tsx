@@ -15,6 +15,7 @@ import {
 import { toast } from '@/components/ui/sonner';
 import ClearHistoryDialog from '@/components/ui/ClearHistoryDialog';
 import OfflineModeButton from '@/components/navigation/OfflineModeButton';
+import ExamTimer from '@/components/timer/ExamTimer';
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -32,6 +33,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-50 to-slate-100 flex flex-col">
+      <ExamTimer />
       <header className="border-b px-4 py-3 bg-white shadow-sm sticky top-0 z-10" role="banner">
         <div className="container flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2" aria-label="GradeScan Home">

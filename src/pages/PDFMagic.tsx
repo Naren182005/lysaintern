@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from "react";
-import * as pdfjsLib from "pdfjs-dist";
+import * as pdfjsLib from "pdfjs-dist/build/pdf";
 import { TextItem } from "pdfjs-dist/types/src/display/api";
 import { useNavigate } from "react-router-dom";
 import {

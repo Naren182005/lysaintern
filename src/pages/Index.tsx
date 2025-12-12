@@ -11,19 +11,25 @@ import EvaluationDemo from '@/components/evaluation/EvaluationDemo';
 import HandwritingAnalysis from '@/components/analysis/HandwritingAnalysis';
 import HandwritingStatistics from '@/components/analysis/HandwritingStatistics';
 import OnlineOfflineToggle from '@/components/navigation/OnlineOfflineToggle';
-
 import MainNavigation from '@/components/navigation/MainNavigation';
 import { AppStep, EvaluationResult, HandwritingAnalysisResult } from '@/types';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { ScanText, FileText, CheckCircle, PenTool, AlertTriangle, Send, RefreshCw, LogIn } from 'lucide-react';
+import { ScanText, FileText, CheckCircle, PenTool, AlertTriangle, Send, RefreshCw, LogIn, BookOpen, Target, Trophy, Star, Play, ArrowRight, Sparkles, Award, Flame, GraduationCap, Zap, Users, TrendingUp, Clock, Calendar, Brain, BarChart3, Video, Download, FileText as FileTextIcon, Monitor, Smartphone } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Badge } from '@/components/ui/badge';
+import { Progress } from '@/components/ui/progress';
 import { analyzeHandwriting } from '@/utils/evaluationService';
 import { handleAsyncError } from '@/utils/errorHandling';
 import { toast } from '@/components/ui/accessible-toast';
 import ErrorBoundary from '@/components/layout/ErrorBoundary';
 import { useUser } from '@/contexts/UserContext';
 import { useOnlineMode } from '@/contexts/OnlineModeContext';
+import { gsap, useGSAP } from '@/utils/gsapAnimations';
+import AnimatedCard from '@/components/animations/AnimatedCard';
+import AnimatedButton from '@/components/animations/AnimatedButton';
+import AnimatedPage from '@/components/animations/AnimatedPage';
+import { ScrollReveal, FloatingElements, ParticleBackground, MorphingBorder } from '@/components/effects';
 
 const Index = () => {
   const navigate = useNavigate();
@@ -452,25 +458,230 @@ const Index = () => {
   };
 
   return (
-    <Layout>
-      <div className="max-w-4xl mx-auto">
-        <h1 className="text-2xl md:text-3xl font-bold text-app-blue-900 text-center mb-2">
-          AI-Powered Exam Evaluation
-        </h1>
-        <p className="text-center text-muted-foreground mb-8 max-w-lg mx-auto">
-          Scan student answer sheets, compare against model answers, and get instant AI evaluation
-        </p>
+    <AnimatedPage animationType="fade" enableScrollAnimations={true}>
+      <Layout>
+        <ParticleBackground />
+        <div className="max-w-7xl mx-auto">
+          <ParticleBackground>
+            {/* Hero Section */}
+            <ScrollReveal>
+              <div className="text-center space-y-6 py-12">
+              <div className="flex justify-center mb-6">
+                <div className="relative">
+                  <div className="absolute inset-0 bg-gradient-to-r from-blue-400 to-purple-600 rounded-full blur-lg opacity-30 animate-pulse"></div>
+                  <GraduationCap className="relative w-20 h-20 text-blue-600" />
+                </div>
+              </div>
 
-        <MainNavigation
-          currentStep={currentStep}
-          onStepChange={handleStepChange}
-        />
+              <h1 className="text-5xl md:text-7xl font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-teal-600 bg-clip-text text-transparent">
+                GradeScan AI
+              </h1>
+              
+              <p className="text-xl md:text-2xl text-gray-600 max-w-4xl mx-auto">
+                Complete AI-Powered Learning Platform for CBSE 10th & 12th Students
+              </p>
 
-        <div className="transition-all duration-300 animate-fade-in">
-          {renderStepContent()}
+              <div className="flex flex-wrap justify-center gap-4 mt-8">
+                <AnimatedButton 
+                  onClick={() => navigate('/')}
+                  className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white px-8 py-4 text-lg"
+                  animation="bounce"
+                >
+                  <Sparkles className="w-5 h-5 mr-2" />
+                  Start Evaluating
+                  <ArrowRight className="w-5 h-5 ml-2" />
+                </AnimatedButton>
+
+                <AnimatedButton 
+                  onClick={() => navigate('/mcq-test')}
+                  variant="outline"
+                  className="border-2 border-blue-500 text-blue-600 hover:bg-blue-50 px-8 py-4 text-lg"
+                  animation="scale"
+                >
+                  <Target className="w-5 h-5 mr-2" />
+                  Take Practice Test
+                </AnimatedButton>
+              </div>
+            </div>
+            </ScrollReveal>
+          </ParticleBackground>
+
+          {/* CBSE Class Selection */}
+          <ScrollReveal>
+            <div className="py-12">
+              <h2 className="text-3xl font-bold text-center mb-8">Choose Your Class</h2>
+              <div className="grid md:grid-cols-2 gap-8">
+                <AnimatedCard 
+                  className="group cursor-pointer transform transition-all duration-300 hover:scale-105"
+                  onClick={() => navigate('/cbse-10th')}
+                  hoverEffect="scale"
+                >
+                  <CardContent className="p-8 text-center">
+                    <div className="w-16 h-16 bg-gradient-to-r from-green-400 to-blue-500 rounded-full flex items-center justify-center text-white text-2xl font-bold mx-auto mb-4">
+                      10
+                    </div>
+                    <h3 className="text-2xl font-bold mb-2">CBSE Class 10th</h3>
+                    <p className="text-gray-600 mb-4">Complete preparation for board exams with AI-powered learning</p>
+                    <div className="flex flex-wrap gap-2 justify-center">
+                      <Badge variant="secondary">Mathematics</Badge>
+                      <Badge variant="secondary">Science</Badge>
+                      <Badge variant="secondary">Social Studies</Badge>
+                      <Badge variant="secondary">English</Badge>
+                    </div>
+                  </CardContent>
+                </AnimatedCard>
+
+                <AnimatedCard 
+                  className="group cursor-pointer transform transition-all duration-300 hover:scale-105"
+                  onClick={() => navigate('/cbse-12th')}
+                  hoverEffect="scale"
+                >
+                  <CardContent className="p-8 text-center">
+                    <div className="w-16 h-16 bg-gradient-to-r from-purple-400 to-pink-500 rounded-full flex items-center justify-center text-white text-2xl font-bold mx-auto mb-4">
+                      12
+                    </div>
+                    <h3 className="text-2xl font-bold mb-2">CBSE Class 12th</h3>
+                    <p className="text-gray-600 mb-4">Advanced preparation for competitive exams and boards</p>
+                    <div className="flex flex-wrap gap-2 justify-center">
+                      <Badge variant="secondary">Physics</Badge>
+                      <Badge variant="secondary">Chemistry</Badge>
+                      <Badge variant="secondary">Mathematics</Badge>
+                      <Badge variant="secondary">Biology</Badge>
+                    </div>
+                  </CardContent>
+                </AnimatedCard>
+              </div>
+            </div>
+          </ScrollReveal>
+
+          {/* Main Features Grid */}
+          <ScrollReveal>
+            <div className="py-12">
+              <h2 className="text-3xl font-bold text-center mb-8">Powerful Learning Features</h2>
+              <div className="grid md:grid-cols-3 gap-6">
+                <AnimatedCard hoverEffect="lift">
+                  <CardContent className="p-6 text-center">
+                    <div className="w-12 h-12 bg-gradient-to-r from-blue-400 to-blue-600 rounded-full flex items-center justify-center text-white mx-auto mb-4">
+                      <ScanText className="w-6 h-6" />
+                    </div>
+                    <h3 className="text-xl font-semibold mb-2">AI Answer Evaluation</h3>
+                    <p className="text-gray-600">Scan and evaluate handwritten answers with instant AI feedback</p>
+                  </CardContent>
+                </AnimatedCard>
+
+                <AnimatedCard hoverEffect="lift">
+                  <CardContent className="p-6 text-center">
+                    <div className="w-12 h-12 bg-gradient-to-r from-green-400 to-green-600 rounded-full flex items-center justify-center text-white mx-auto mb-4">
+                      <Target className="w-6 h-6" />
+                    </div>
+                    <h3 className="text-xl font-semibold mb-2">Online MCQ Tests</h3>
+                    <p className="text-gray-600">Practice with adaptive MCQ tests for all subjects</p>
+                  </CardContent>
+                </AnimatedCard>
+
+                <AnimatedCard hoverEffect="lift">
+                  <CardContent className="p-6 text-center">
+                    <div className="w-12 h-12 bg-gradient-to-r from-purple-400 to-purple-600 rounded-full flex items-center justify-center text-white mx-auto mb-4">
+                      <Video className="w-6 h-6" />
+                    </div>
+                    <h3 className="text-xl font-semibold mb-2">Video Lessons</h3>
+                    <p className="text-gray-600">Interactive video lessons with concept explanations</p>
+                  </CardContent>
+                </AnimatedCard>
+
+                <AnimatedCard hoverEffect="lift">
+                  <CardContent className="p-6 text-center">
+                    <div className="w-12 h-12 bg-gradient-to-r from-orange-400 to-orange-600 rounded-full flex items-center justify-center text-white mx-auto mb-4">
+                      <Calendar className="w-6 h-6" />
+                    </div>
+                    <h3 className="text-xl font-semibold mb-2">Study Planner</h3>
+                    <p className="text-gray-600">Personalized study schedules with exam countdown</p>
+                  </CardContent>
+                </AnimatedCard>
+
+                <AnimatedCard hoverEffect="lift">
+                  <CardContent className="p-6 text-center">
+                    <div className="w-12 h-12 bg-gradient-to-r from-red-400 to-red-600 rounded-full flex items-center justify-center text-white mx-auto mb-4">
+                      <BarChart3 className="w-6 h-6" />
+                    </div>
+                    <h3 className="text-xl font-semibold mb-2">Performance Analytics</h3>
+                    <p className="text-gray-600">Track progress with detailed analytics and insights</p>
+                  </CardContent>
+                </AnimatedCard>
+
+                <AnimatedCard hoverEffect="lift">
+                  <CardContent className="p-6 text-center">
+                    <div className="w-12 h-12 bg-gradient-to-r from-teal-400 to-teal-600 rounded-full flex items-center justify-center text-white mx-auto mb-4">
+                      <Brain className="w-6 h-6" />
+                    </div>
+                    <h3 className="text-xl font-semibold mb-2">NEET/JEE Prep</h3>
+                    <p className="text-gray-600">Specialized preparation for medical and engineering exams</p>
+                  </CardContent>
+                </AnimatedCard>
+              </div>
+            </div>
+          </ScrollReveal>
+
+          {/* Quick Navigation */}
+          <ScrollReveal>
+            <div className="py-12">
+              <h2 className="text-3xl font-bold text-center mb-8">Quick Access</h2>
+              <div className="grid md:grid-cols-4 gap-4">
+                <AnimatedButton 
+                  onClick={() => navigate('/dashboard')}
+                  className="p-4 h-auto flex flex-col items-center"
+                  animation="float"
+                >
+                  <Trophy className="w-8 h-8 mb-2" />
+                  <span>Dashboard</span>
+                </AnimatedButton>
+
+                <AnimatedButton 
+                  onClick={() => navigate('/lessons')}
+                  className="p-4 h-auto flex flex-col items-center"
+                  animation="float"
+                >
+                  <BookOpen className="w-8 h-8 mb-2" />
+                  <span>Lessons</span>
+                </AnimatedButton>
+
+                <AnimatedButton 
+                  onClick={() => navigate('/mcq-test')}
+                  className="p-4 h-auto flex flex-col items-center"
+                  animation="float"
+                >
+                  <Target className="w-8 h-8 mb-2" />
+                  <span>Practice Test</span>
+                </AnimatedButton>
+
+                <AnimatedButton 
+                  onClick={() => navigate('/neet-jee')}
+                  className="p-4 h-auto flex flex-col items-center"
+                  animation="float"
+                >
+                  <Brain className="w-8 h-8 mb-2" />
+                  <span>NEET/JEE</span>
+                </AnimatedButton>
+              </div>
+            </div>
+          </ScrollReveal>
+
+          {/* Original Evaluation Section */}
+          <ScrollReveal>
+            <div className="py-12 border-t">
+              <h2 className="text-3xl font-bold text-center mb-8">AI Answer Evaluation</h2>
+              <MainNavigation
+                currentStep={currentStep}
+                onStepChange={handleStepChange}
+              />
+              <div className="transition-all duration-300 animate-fade-in">
+                {renderStepContent()}
+              </div>
+            </div>
+          </ScrollReveal>
         </div>
-      </div>
-    </Layout>
+      </Layout>
+    </AnimatedPage>
   );
 };
 
