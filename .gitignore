@@ -38,3 +38,27 @@ coverage/
 # Temporary files
 .tmp
 .temp
+
+# Python virtual environments
+venv/
+.venv/
+env/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Backend virtualenv (studymate)
+studymate-backend/studymate_env/
+
+# Large ML / binary artifacts
+*.pt
+*.pth
+*.h5
+*.ckpt
+*.onnx
+*.dll
+*.lib
+
